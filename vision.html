@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore the Zenith AI 2027 vision, seven pillars, Zenith Code and development roadmap.">
+<meta name="theme-color" content="#080d1d">
+<title>Zenith AI — The 2027 Vision</title>
+
+<style>
+:root {
+  --bg: #080d1d;
+  --panel: #121b36;
+  --line: #29385f;
+  --text: #f4f6ff;
+  --muted: #aab5d1;
+  --blue: #72a7ff;
+  --cyan: #72e2ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 5%, #1a2d58, transparent 34rem),
+    radial-gradient(ellipse at 85% 20%, #302044, transparent 32rem),
+    var(--bg);
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(1120px, calc(100% - 40px));
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,13,29,.94);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-weight: 850;
+  letter-spacing: .13em;
+  font-size: 1.02rem;
+}
+
+.brand span {
+  color: var(--blue);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.hero {
+  text-align: center;
+  padding: 110px 0 90px;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #cbd8ff;
+  background: #17264a;
+  font-size: .82rem;
+}
+
+h1 {
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  line-height: .98;
+  letter-spacing: -.065em;
+  margin: 28px 0 20px;
+}
+
+.gradient {
+  background: linear-gradient(100deg, #fff, #86baff, #bd9aff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn {
+  padding: 12px 19px;
+  border-radius: 12px;
+  font-weight: bold;
+  border: 1px solid var(--line);
+}
+
+.primary {
+  background: linear-gradient(110deg, #4f85ed, #8766df);
+  border: 0;
+}
+
+.secondary {
+  background: #17213b;
+}
+
+.launch {
+  margin-top: 25px;
+  color: #d5def8;
+}
+
+section {
+  padding: 70px 0;
+}
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: 30px;
+}
+
+.kicker {
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  font-size: .74rem;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  margin: 10px 0 12px;
+}
+
+.section-head p,
+.muted {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  min-height: 220px;
+  transition: transform .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.number {
+  color: #8bb7ff;
+  font-size: .78rem;
+  letter-spacing: .13em;
+  font-weight: bold;
+}
+
+.card h3 {
+  margin: 12px 0 8px;
+}
+
+.card p {
+  color: var(--muted);
+  margin: 0;
+  font-size: .94rem;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: #c9d8ff;
+  background: #24365e;
+  font-size: .72rem;
+  font-weight: bold;
+}
+
+.code-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  align-items: center;
+  padding: 40px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #1b315b, #302044);
+  border: 1px solid var(--line);
+}
+
+.code-panel h3 {
+  font-size: 1.8rem;
+  margin: 8px 0;
+}
+
+.code-list {
+  display: grid;
+  gap: 10px;
+}
+
+.code-list div {
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  background: #0b142a;
+  border-radius: 11px;
+  color: #dce5ff;
+}
+
+.code-list span {
+  color: var(--cyan);
+  margin-right: 9px;
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.principle {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--panel);
+}
+
+.symbol {
+  flex: 0 0 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #24365e;
+  color: var(--cyan);
+  font-weight: bold;
+}
+
+.principle h3 {
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+}
+
+.principle p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.step {
+  padding: 22px;
+  border-left: 2px solid #789eff;
+  background: var(--panel);
+  border-radius: 0 15px 15px 0;
+}
+
+.step strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.note {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.closing {
+  text-align: center;
+  padding: 85px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.closing h2 {
+  max-width: 800px;
+  margin: 0 auto 14px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media(max-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .code-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .roadmap {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 560px) {
+  .nav {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px 0;
+  }
+
+  nav {
+    gap: 12px;
+    font-size: .82rem;
+  }
+
+  .hero {
+    padding: 82px 0 68px;
+  }
+
+  section {
+    padding: 52px 0;
+  }
+
+  .grid,
+  .principles {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: auto;
+  }
+
+  .code-panel {
+    padding: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap nav">
+
+    <a class="brand" href="index.html">
+      ZENITH<span>AI</span>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#vision">Vision</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#zenith-code">Zenith Code</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero wrap" id="vision">
+
+  <div class="eyebrow">
+    THE 2027 VISION · IN DEVELOPMENT
+  </div>
+
+  <h1>
+    <span class="gradient">Intelligence</span>
+    <br>
+    Beyond Limit.
+  </h1>
+
+  <p>
+    Our ambition is to build an AI platform that helps people
+    think, learn, research, create and get meaningful work done —
+    with intelligence they can trust.
+  </p>
+
+  <div class="actions">
+    <a class="btn primary" href="#capabilities">
+      Explore the vision
+    </a>
+
+    <a class="btn secondary" href="#roadmap">
+      View the roadmap
+    </a>
+  </div>
+
+  <div class="launch">
+    Target public launch:
+    <strong>15 February 2027</strong>
+  </div>
+
+</section>
+
+<section>
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="kicker">Our ambition</div>
+
+      <h2>Aiming to help shape the next era of AI.</h2>
+
+      <p>
+        Zenith AI is being developed with a long-term goal:
+        bring powerful capabilities together in one accessible
+        platform. Leadership is an ambition, not a claim of
+        current ranking.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="kicker">The capability vision</div>
+
+      <h2>Seven pillars. One connected AI.</h2>
+
+      <p>
+        These are development goals. Availability and final
+        features may change as the system is built and tested.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="number">01 / INTELLIGENCE</div>
+        <h3>Reasoning & problem solving</h3>
+        <p>
+          Work through complex questions, explain ideas clearly,
+          compare approaches and support thoughtful decisions.
+        </p>
+        <span class="status">Planned capability</span>
+      </article>
+
+      <article class="card">
+        <div class="number">02 / CREATION</div>
+        <h3>Creation & development</h3>
+        <p>
+          Turn ideas into practical outputs, from writing and
+          planning to complete software projects.
+        </p>
+        <span class="status">Planned capability</span>
+      </article>
+
+      <article class="card">
+        <div class="number">03 / MULTIMODAL</div>
+        <h3>Understand more than text</h3>
+        <p>
+          Work toward understanding images, documents, audio
+          and video, alongside text conversations.
+        </p>
+        <span class="status">Planned capability</span>
+      </article>
+
+      <article class="card">
+        <div class="number">04 / RESEARCH</div>
+        <h3>Web research</h3>
+        <p>
+          Find relevant information, compare sources and present
+          useful, clearly attributed research.
+        </p>
+        <span class="status">Planned capability</span>
+      </article>
+
+      <article class="card">
+        <div class="number">05 / AUTONOMY</div>
+        <h3>Personal AI agent</h3>
+        <p>
+          Help organize multi-step tasks and carry out approved
+          actions with clear user control.
+        </p>
+        <span class="status">Planned capability</span>
+      </article>
+
+      <article class="card">
+        <div class="number">06 / TRUST</div>
+        <h3>Privacy & transparency</h3>
+        <p>
+          Make user control, careful handling of information,
+          honest limitations and clear permissions core priorities.
+        </p>
+        <span class="status">Design priority</span>
+      </article>
+
+      <article class="card">
+        <div class="number">07 / PERFORMANCE</div>
+        <h3>Speed & reliability</h3>
+        <p>
+          Build for useful responses, dependable service,
+          accessibility and a smooth experience across devices.
+        </p>
+        <span class="status">Engineering priority</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="zenith-code">
+  <div class="wrap">
+
+    <div class="code-panel">
+
+      <div>
+        <div class="kicker">A creation experience</div>
+
+        <h3>ZENITH CODE</h3>
+
+        <p class="muted">
+          From an idea to a complete project.
+        </p>
+
+        <p class="muted">
+          The goal is to make software creation easier to follow —
+          not just provide a code snippet, but guide users through
+          the whole project.
+        </p>
+
+        <span class="status">Planned feature</span>
+      </div>
+
+      <div class="code-list">
+        <div><span>01</span> Complete source code</div>
+        <div><span>02</span> Organized folders and file structure</div>
+        <div><span>03</span> Step-by-step setup and run instructions</div>
+        <div><span>04</span> Installation and dependency guidance</div>
+        <div><span>05</span> Explanations of important code</div>
+        <div><span>06</span> Debugging, fixes and improvements</div>
+        <div><span>07</span> Customization and next-step guidance</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="kicker">What should set it apart</div>
+
+      <h2>Built around useful outcomes.</h2>
+
+      <p>
+        Advanced AI should be measured not only by what it can
+        generate, but by how responsibly and consistently it
+        helps people.
+      </p>
+    </div>
+
+    <div class="principles">
+
+      <div class="principle">
+        <div class="symbol">◎</div>
+        <div>
+          <h3>Accuracy</h3>
+          <p>
+            Be clear about uncertainty and aim to provide
+            dependable information.
+          </p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="symbol">⌁</div>
+        <div>
+          <h3>Clarity</h3>
+          <p>
+            Explain complex work in a way people can
+            understand and verify.
+          </p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="symbol">◇</div>
+        <div>
+          <h3>User control</h3>
+          <p>
+            Keep people informed and in control of actions
+            taken on their behalf.
+          </p>
+        </div>
+      </div>
+
+      <div class="principle">
+        <div class="symbol">↗</div>
+        <div>
+          <h3>Continuous improvement</h3>
+          <p>
+            Learn from testing, feedback and real-world
+            performance.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+
+    <div class="section-head">
+      <div class="kicker">Development roadmap</div>
+
+      <h2>The journey to launch.</h2>
+
+      <p>
+        A target is a direction, not a guarantee. The launch date
+        may change depending on development, testing and readiness.
+      </p>
+    </div>
+
+    <div class="roadmap">
+
+      <div class="step">
+        <strong>01 · Training</strong>
+        <p>
+          Develop the foundation, test core workflows and
+          improve response quality.
+        </p>
+      </div>
+
+      <div class="step">
+        <strong>02 · Testing & refinement</strong>
+        <p>
+          Evaluate reliability, safety, performance and
+          the planned feature set.
+        </p>
+      </div>
+
+      <div class="step">
+        <strong>03 · Public launch target</strong>
+        <p>
+          15 February 2027 — subject to development
+          progress and readiness.
+        </p>
+      </div>
+
+    </div>
+
+    <p class="note">
+      Current status: Zenith AI is in development and is not
+      yet publicly available. The capabilities described on
+      this page are goals or priorities, not a representation
+      that they are already live.
+    </p>
+
+  </div>
+</section>
+
+<section class="closing">
+
+  <div class="kicker">ZENITH AI</div>
+
+  <h2>
+    Not just more powerful AI.
+    <br>
+    <span class="gradient">More useful intelligence.</span>
+  </h2>
+
+  <p class="muted">
+    Intelligence Beyond Limit.
+  </p>
+
+  <p style="margin-top:20px;">
+    <a class="btn secondary" href="index.html">
+      ← Back to Homepage
+    </a>
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>
+      © <span id="year"></span> Zenith AI.
+    </span>
+
+    <span>
+      Independent project · In development
+    </span>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
